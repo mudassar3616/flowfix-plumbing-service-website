@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FlowFix Plumbing — Practice Website</title>
+<meta name="description" content="Practice plumbing service website with a service price estimator and booking form validation. Sample data only.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <a class="logo" href="#">FlowFix<span> Plumbing</span></a>
+  <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+  <nav id="mainNav">
+    <a href="#services">Services</a>
+    <a href="#estimator">Price Estimator</a>
+    <a href="#process">How It Works</a>
+    <a href="#faq">FAQ</a>
+    <a class="btn btn-small" href="#book">Book a Visit</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-text">
+    <p class="eyebrow">Sample / Practice Website</p>
+    <h1>Leaks fixed fast, prices explained first.</h1>
+    <p>A practice website for a local plumbing service — browse services, estimate a job price, and send a booking request. All names, prices and details are sample data.</p>
+    <div class="hero-actions">
+      <a class="btn" href="#estimator">Estimate My Job</a>
+      <a class="btn btn-ghost" href="#services">See Services</a>
+    </div>
+    <ul class="hero-points">
+      <li>✓ Upfront sample pricing</li>
+      <li>✓ Same-day visit slots</li>
+      <li>✓ Workmanship guarantee</li>
+    </ul>
+  </div>
+  <div class="hero-card" aria-hidden="true">
+    <div class="pipe">🔧</div>
+    <strong>Today's sample slots</strong>
+    <p>Morning · Afternoon · Evening</p>
+    <span class="badge">Practice data</span>
+  </div>
+</section>
+
+<section id="services" class="section">
+  <h2>Our Services</h2>
+  <p class="section-sub">Search or filter the sample service list.</p>
+  <div class="toolbar">
+    <input type="search" id="serviceSearch" placeholder="Search services… e.g. leak" aria-label="Search services">
+    <select id="categoryFilter" aria-label="Filter by category">
+      <option value="all">All categories</option>
+      <option value="repair">Repairs</option>
+      <option value="install">Installations</option>
+      <option value="emergency">Emergency</option>
+    </select>
+  </div>
+  <div class="grid" id="serviceGrid"></div>
+  <p class="empty" id="noServices" hidden>No sample services match your search.</p>
+</section>
+
+<section id="estimator" class="section alt">
+  <h2>Price Estimator</h2>
+  <p class="section-sub">Pick a job and a few details to see an instant sample estimate.</p>
+  <form class="card form" id="estimatorForm">
+    <label>Job type
+      <select id="jobType">
+        <option value="3500">Tap / faucet repair</option>
+        <option value="6000">Pipe leak repair</option>
+        <option value="9000">Water heater service</option>
+        <option value="14000">Bathroom fitting installation</option>
+        <option value="20000">Full pipe replacement (one room)</option>
+      </select>
+    </label>
+    <label>Number of fixtures / points
+      <input type="number" id="points" min="1" max="20" value="1">
+    </label>
+    <label class="check"><input type="checkbox" id="urgent"> Urgent / same-day (+30%)</label>
+    <label class="check"><input type="checkbox" id="parts"> Include sample parts cost (+PKR 2,500)</label>
+    <button class="btn" type="submit">Calculate Estimate</button>
+    <p class="result" id="estimateResult" aria-live="polite"></p>
+  </form>
+</section>
+
+<section id="process" class="section">
+  <h2>How It Works</h2>
+  <div class="grid">
+    <article class="card"><h3>1. Book</h3><p>Send the booking form with your job details and preferred time.</p></article>
+    <article class="card"><h3>2. Inspect</h3><p>A plumber checks the issue and confirms the price before starting.</p></article>
+    <article class="card"><h3>3. Fix &amp; Test</h3><p>The repair is completed, tested with you, and cleaned up.</p></article>
+  </div>
+</section>
+
+<section id="faq" class="section alt">
+  <h2>Frequently Asked Questions</h2>
+  <div class="faq">
+    <button class="faq-q">Is this a real business?</button>
+    <div class="faq-a"><p>No. This is a practice website with sample data, built to demonstrate front-end development skills.</p></div>
+    <button class="faq-q">Are the prices real?</button>
+    <div class="faq-a"><p>No, every price is a sample figure for demonstration only.</p></div>
+    <button class="faq-q">How does the estimator work?</button>
+    <div class="faq-a"><p>JavaScript multiplies the base job price by the number of points, then adds urgent and parts options if selected.</p></div>
+  </div>
+</section>
+
+<section id="book" class="section">
+  <h2>Book a Visit</h2>
+  <p class="section-sub">Demo form with JavaScript validation — nothing is actually sent.</p>
+  <form class="card form" id="bookingForm" novalidate>
+    <label>Your name <input type="text" id="bkName" placeholder="e.g. Ahmed Khan"></label>
+    <label>Phone number <input type="tel" id="bkPhone" placeholder="03XX-XXXXXXX"></label>
+    <label>Service needed
+      <select id="bkService">
+        <option value="">Select a service…</option>
+        <option>Tap / faucet repair</option>
+        <option>Pipe leak repair</option>
+        <option>Water heater service</option>
+        <option>Bathroom fitting installation</option>
+        <option>Other</option>
+      </select>
+    </label>
+    <label>Preferred date <input type="date" id="bkDate"></label>
+    <button class="btn" type="submit">Request Booking</button>
+    <p class="result" id="bookingResult" aria-live="polite"></p>
+  </form>
+</section>
+
+<footer>
+  <p><strong>FlowFix Plumbing</strong> — practice project. Sample data only, not a real business.</p>
+  <p>Built with HTML, CSS and JavaScript.</p>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
